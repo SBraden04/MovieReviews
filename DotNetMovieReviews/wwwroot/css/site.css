@@ -1,0 +1,259 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+/* Form Improvements */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-group label {
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+  color: #212529;
+}
+
+.form-control {
+  padding: 0.625rem 0.75rem;
+  border-radius: 0.375rem;
+  border: 1px solid #ced4da;
+}
+
+.form-control:focus {
+  border-color: #86b7fe;
+  box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.text-danger {
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+  display: block;
+}
+
+/* Page Headings */
+h1 {
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+h4 {
+  margin-bottom: 1rem;
+  color: #6c757d;
+  font-weight: 500;
+}
+
+hr {
+  margin-top: 1rem;
+  margin-bottom: 2rem;
+  opacity: 0.2;
+}
+
+/* Buttons */
+.btn {
+  padding: 0.625rem 1.25rem;
+  font-weight: 500;
+  border-radius: 0.375rem;
+  transition: all 0.15s ease-in-out;
+}
+
+.btn-primary {
+  margin-top: 0.5rem;
+}
+
+/* Table Improvements */
+.table {
+  margin-top: 1.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+  border-radius: 0.375rem;
+  overflow: hidden;
+}
+
+.table thead th {
+  background-color: #f8f9fa;
+  font-weight: 600;
+  border-bottom: 2px solid #dee2e6;
+  padding: 1rem;
+}
+
+.table td {
+  padding: 0.875rem 1rem;
+  vertical-align: middle;
+}
+
+.table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+/* Links and Actions */
+a {
+  text-decoration: none;
+  transition: all 0.15s ease-in-out;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Action Link Buttons */
+p > a[asp-action],
+div > a[asp-action="Edit"],
+div > a[asp-action="Index"] {
+  display: inline-block;
+  padding: 0.5rem 1.25rem;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 0.375rem;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Create New Button */
+p > a[asp-action="Create"] {
+  background-color: #198754;
+  color: white;
+  border: 1px solid #198754;
+}
+
+p > a[asp-action="Create"]:hover {
+  background-color: #157347;
+  border-color: #146c43;
+  text-decoration: none;
+}
+
+/* Edit Button */
+div > a[asp-action="Edit"] {
+  background-color: #0d6efd;
+  color: white;
+  border: 1px solid #0d6efd;
+}
+
+div > a[asp-action="Edit"]:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+  text-decoration: none;
+}
+
+/* Back to List / Index Button */
+div > a[asp-action="Index"] {
+  background-color: #6c757d;
+  color: white;
+  border: 1px solid #6c757d;
+}
+
+div > a[asp-action="Index"]:hover {
+  background-color: #5c636a;
+  border-color: #565e64;
+  text-decoration: none;
+}
+
+/* Table Action Links as Buttons */
+.table td a {
+  display: inline-block;
+  padding: 0.375rem 0.875rem;
+  margin-right: 0.25rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 0.25rem;
+  transition: all 0.2s ease-in-out;
+}
+
+.table td a[asp-action="Edit"] {
+  background-color: #0d6efd;
+  color: white;
+  border: 1px solid #0d6efd;
+}
+
+.table td a[asp-action="Edit"]:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+  text-decoration: none;
+}
+
+.table td a[asp-action="Details"] {
+  background-color: #0dcaf0;
+  color: #000;
+  border: 1px solid #0dcaf0;
+}
+
+.table td a[asp-action="Details"]:hover {
+  background-color: #31d2f2;
+  border-color: #25cff2;
+  text-decoration: none;
+}
+
+.table td a[asp-action="Delete"] {
+  background-color: #dc3545;
+  color: white;
+  border: 1px solid #dc3545;
+}
+
+.table td a[asp-action="Delete"]:hover {
+  background-color: #bb2d3b;
+  border-color: #b02a37;
+  text-decoration: none;
+}
+
+/* Details/Display Pages */
+dl.row {
+  margin-top: 1.5rem;
+}
+
+dl.row dt {
+  font-weight: 600;
+  padding: 0.75rem 0;
+  color: #495057;
+}
+
+dl.row dd {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+dl.row dd:last-of-type {
+  border-bottom: none;
+}
+
+/* Form Container */
+.row > .col-md-4 {
+  background-color: #fff;
+  padding: 2rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Action Links Container Spacing */
+div:has(> a[asp-action]) {
+  margin-top: 1.5rem;
+}
