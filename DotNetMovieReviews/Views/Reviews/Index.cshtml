@@ -1,0 +1,63 @@
+@model IEnumerable<MovieReviews.Models.Review>
+
+@{
+    ViewData["Title"] = "My Reviews";
+    var movie = ViewBag.Movie as MovieReviews.Models.Movie;
+}
+
+<h1>My Reviews for @movie?.Title</h1>
+
+<p>
+    @if (!Model.Any())
+    {
+        <a asp-action="Create" asp-route-movieId="@movie?.Id" class="btn btn-primary">Write a Review</a>
+    }
+    <a asp-controller="Movies" asp-action="Details" asp-route-id="@movie?.Id" class="btn btn-secondary">Back to Movie</a>
+</p>
+
+@if (!Model.Any())
+{
+    <p>You have no reviews for this movie yet.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Rating</th>
+                <th>Review</th>
+                <th>Status</th>
+                <th>Created</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var review in Model)
+            {
+                <tr>
+                    <td>@review.Rating / 5</td>
+                    <td>@review.ReviewText</td>
+                    <td>@(review.IsPublished ? "Published" : "Draft")</td>
+                    <td>@review.CreatedAt.ToLocalTime().ToString("g")</td>
+                    <td>
+                        @if (!review.IsPublished)
+                        {
+                            <div>
+                                <a asp-action="Edit" asp-route-id="@review.Id">Edit</a> |
+                                <a asp-action="Delete" asp-route-id="@review.Id">Delete</a> |
+                                <form asp-action="Publish" asp-route-id="@review.Id" method="post" style="display:inline">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-link p-0">Publish</button>
+                                </form>
+                            </div>
+                        }
+                        else
+                        {
+                            <span class="text-muted">Published</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

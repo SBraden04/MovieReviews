@@ -6,12 +6,22 @@
 
 <h1>Index</h1>
 
+<form asp-action="Index" method="get" class="d-flex gap-2 mb-3">
+    <input type="text" name="search" value="@ViewData["Search"]" class="form-control" placeholder="Search by title..." />
+    <button type="submit" class="btn btn-primary">Search</button>
+    @if (ViewData["Search"] != null)
+    {
+        <a asp-action="Index" class="btn btn-secondary">Clear</a>
+    }
+</form>
+
 <p>
     <a asp-action="Create">Create New</a>
 </p>
 <table class="table">
     <thead>
         <tr>
+            <th>Poster</th>
             <th>
                 @Html.DisplayNameFor(model => model.Title)
             </th>
@@ -37,6 +47,12 @@
 @foreach (var item in Model) {
         <tr>
             <td>
+                @if (!string.IsNullOrEmpty(item.PosterImagePath))
+                {
+                    <img src="@item.PosterImagePath" alt="Poster" style="max-height:100px;max-width:70px;object-fit:cover;" />
+                }
+            </td>
+            <td>
                 @Html.DisplayFor(modelItem => item.Title)
             </td>
             <td>
@@ -57,7 +73,8 @@
             <td>
                 <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
                 <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                <a asp-action="Delete" asp-route-id="@item.Id">Delete</a> |
+                <a asp-controller="Reviews" asp-action="Index" asp-route-movieId="@item.Id">Reviews</a>
             </td>
         </tr>
 }

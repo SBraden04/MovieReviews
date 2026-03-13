@@ -11,7 +11,7 @@ using System.Threading.Tasks;
 
 namespace DotNetMovieReviews.Controllers
 {
-   [Authorize(Roles = "Admin")]
+   //[Authorize(Roles = "Admin")]
     public class MoviesController : Controller
     {
         private readonly DotNetMovieReviewsContext _context;
@@ -24,9 +24,15 @@ namespace DotNetMovieReviews.Controllers
         }
 
         // GET: Movies
-        public async Task<IActionResult> Index()
+        public async Task<IActionResult> Index(string? search)
         {
-            return View(await _context.Movie.ToListAsync());
+            var movies = _context.Movie.AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+                movies = movies.Where(m => m.Title.Contains(search));
+
+            ViewData["Search"] = search;
+            return View(await movies.ToListAsync());
         }
 
         // GET: Movies/Details/5
@@ -43,6 +49,24 @@ namespace DotNetMovieReviews.Controllers
             {
                 return NotFound();
             }
+
+            var publishedReviews = await _context.Review
+                .Where(r => r.MovieId == id && r.IsPublished)
+                .Join(_context.Users,
+                    r => r.UserId,
+                    u => u.Id,
+                    (r, u) => new ReviewViewModel
+                    {
+                        Rating = r.Rating,
+                        ReviewText = r.ReviewText,
+                        CreatedAt = r.CreatedAt,
+                        UserName = u.UserName ?? u.Email ?? "Unknown"
+                    })
+                .OrderByDescending(r => r.CreatedAt)
+                .ToListAsync();
+
+            ViewData["PublishedReviewCount"] = publishedReviews.Count;
+            ViewData["PublishedReviews"] = publishedReviews;
 
             return View(movie);
         }
@@ -94,7 +118,7 @@ namespace DotNetMovieReviews.Controllers
         // For more details, see http://go.microsoft.com/fwlink/?LinkId=317598.
         [HttpPost]
         [ValidateAntiForgeryToken]
-        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Synopsis,Genres,Rating,Runtime,ReleaseDate")] Movie movie)
+        public async Task<IActionResult> Edit(int id, [Bind("Id,Title,Synopsis,Genres,Rating,Runtime,ReleaseDate")] Movie movie, IFormFile posterImage)
         {
             if (id != movie.Id)
             {
@@ -105,6 +129,19 @@ namespace DotNetMovieReviews.Controllers
             {
                 try
                 {
+                    var existingMovie = await _context.Movie.AsNoTracking().FirstOrDefaultAsync(m => m.Id == id);
+                    if (existingMovie == null)
+                        return NotFound();
+
+                    if (posterImage != null)
+                    {
+                        movie.PosterImagePath = await _blobService.UploadFileAsync(posterImage, "container1");
+                    }
+                    else
+                    {
+                        movie.PosterImagePath = existingMovie.PosterImagePath;
+                    }
+
                     _context.Update(movie);
                     await _context.SaveChangesAsync();
                 }

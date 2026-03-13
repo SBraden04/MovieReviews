@@ -17,5 +17,6 @@ namespace DotNetMovieReviews.Data
         }
 
         public DbSet<MovieReviews.Models.Movie> Movie { get; set; } = default!;
+        public DbSet<MovieReviews.Models.Review> Review { get; set; } = default!;
     }
 }
